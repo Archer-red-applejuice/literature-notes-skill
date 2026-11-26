@@ -1,0 +1,85 @@
+{
+  "case_id": "<从 /input/case.json 复制>",
+  "status": "complete",
+  "summary": "<3–6 句摘要：问题、方法、数据、主结果、边界>",
+  "paper": {
+    "title": "<标题>",
+    "authors": "<作者，分号分隔>",
+    "year": "<年份>",
+    "venue": "<会议/期刊，未知为空>",
+    "pages": 0,
+    "pdf": "<文件名.pdf>",
+    "doi": "",
+    "url": "<arXiv/DOI URL>"
+  },
+  "card": {
+    "research_question": "",
+    "motivation": "",
+    "data": "",
+    "methods": "",
+    "conditions": "",
+    "findings": [],
+    "contributions": [],
+    "limitations": []
+  },
+  "sections": [
+    {
+      "sid": "S1",
+      "title": "<章节标题>",
+      "page_start": 1,
+      "page_end": 1,
+      "heading_from": "toc",
+      "status": "complete",
+      "summary": "<本节 2–4 句，按本节论证顺序>",
+      "key_points": [
+        {
+          "text": "<可检验断言>",
+          "evidence": [
+            {
+              "sid": "S1",
+              "pid": "S1-P1",
+              "page": 1,
+              "quote": "<原文连续子串>",
+              "verified": true,
+              "check_type": "machine-verified"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "knowledge_points": [
+    {
+      "id": "K01",
+      "term": "<术语>",
+      "type": "method",
+      "definition": "<一句话定义>",
+      "aliases": [],
+      "evidence": [],
+      "confidence": "high"
+    }
+  ],
+  "limitations": [],
+  "uncertainty": [],
+  "answers": [],
+  "sources": ["<文件名.pdf>"],
+  "verification": {
+    "anchors_total": 0,
+    "anchors_verified": 0,
+    "anchors_repaired": 0,
+    "anchor_rate": 0.0,
+    "sections_total": 0,
+    "sections_complete": 0,
+    "contract_total": 0,
+    "contract_covered": 0
+  },
+  "contract_check": [],
+  "change_log": [],
+  "artifacts": {
+    "digest": "/app/work/digest.md",
+    "sections_json": "/app/work/sections.json",
+    "notes_md": "/app/output/notes.md",
+    "result_json": "/app/output/result.json"
+  },
+  "notes_markdown": "<notes.md 内容>"
+}

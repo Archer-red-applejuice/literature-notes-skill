@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "literature-notes draft",
+  "type": "object",
+  "required": ["status", "summary", "card", "sections"],
+  "properties": {
+    "status": {"enum": ["complete", "partial", "blocked"]},
+    "summary": {"type": "string", "minLength": 40},
+    "card": {
+      "type": "object",
+      "required": ["research_question", "data", "methods", "conditions", "findings", "limitations"],
+      "properties": {
+        "research_question": {"type": "string"},
+        "motivation": {"type": "string"},
+        "data": {"type": "string"},
+        "methods": {"type": ["string", "array"]},
+        "conditions": {"type": "string"},
+        "findings": {"type": "array", "items": {"type": "string"}},
+        "contributions": {"type": "array", "items": {"type": "string"}},
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sid"],
+        "properties": {
+          "sid": {"type": "string"},
+          "summary": {"type": "string"},
+          "key_points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["text"],
+              "properties": {
+                "text": {"type": "string"},
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "sid": {"type": "string"},
+                      "pid": {"type": "string"},
+                      "quote": {"type": "string"},
+                      "note": {"type": "string"}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "knowledge_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["term", "definition"],
+        "properties": {
+          "term": {"type": "string"},
+          "type": {"enum": ["concept", "method", "metric", "dataset", "task", "finding"]},
+          "definition": {"type": "string"},
+          "aliases": {"type": "array", "items": {"type": "string"}},
+          "sid": {"type": "string"},
+          "evidence": {"type": "array"},
+          "confidence": {"enum": ["high", "medium", "low"]}
+        }
+      }
+    },
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "uncertainty": {"type": "array", "items": {"type": "string"}},
+    "answers": {"type": "array"},
+    "sources": {"type": "array", "items": {"type": "string"}},
+    "changes": {"type": "array", "items": {"type": "string"}}
+  }
+}

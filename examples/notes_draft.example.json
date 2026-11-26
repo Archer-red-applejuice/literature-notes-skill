@@ -1,0 +1,36 @@
+{
+  "_comment": "最小草稿示例：只演示字段形状。真实使用时 sections[] 必须覆盖 prepare 给出的全部章节。",
+  "status": "complete",
+  "summary": "示例：论文提出 X，在数据集 Y 上比基线高 Z，前提是 W。",
+  "card": {
+    "research_question": "论文要回答的问题",
+    "motivation": "现有方法的缺口",
+    "data": "数据集与规模；未报告写 NOT_REPORTED",
+    "methods": "方法要点",
+    "conditions": "结论成立的前提",
+    "findings": ["带数字的发现"],
+    "contributions": ["贡献"],
+    "limitations": ["作者承认或可从设计推断的局限（推断需标注）"]
+  },
+  "sections": [
+    {
+      "sid": "S1",
+      "summary": "本节的问题、做法与结论。",
+      "key_points": [
+        {"text": "一句话结论", "evidence": [{"sid": "S1", "pid": "S1-P1", "quote": "原文中逐字出现的句子"}]}
+      ]
+    },
+    {
+      "sid": "S2",
+      "summary": "本节无独立结论，只作过渡。",
+      "key_points": []
+    }
+  ],
+  "knowledge_points": [
+    {"term": "术语", "type": "method", "definition": "一句话定义", "aliases": ["缩写"], "sid": "S1"}
+  ],
+  "limitations": ["含前提的局限"],
+  "uncertainty": ["未核验或抽取异常"],
+  "sources": ["paper.pdf"],
+  "changes": ["初稿"]
+}

@@ -1,0 +1,19 @@
+# inputs and intermediate artifacts
+papers/
+work/
+trace/
+*.pdf
+*.zip
+
+# python
+__pycache__/
+*.pyc
+.selftest/
+.venv/
+venv/
+
+# editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,69 @@
+{
+  "verification": {
+    "anchors_total": 31,
+    "anchors_verified": 31,
+    "anchors_repaired": 0,
+    "anchor_rate": 1.0,
+    "sections_total": 21,
+    "sections_complete": 20,
+    "contract_total": 9,
+    "contract_covered": 9
+  },
+  "contract": [
+    {
+      "field": "summary",
+      "mapped": "summary",
+      "present": true,
+      "where": "summary"
+    },
+    {
+      "field": "paper",
+      "mapped": "paper",
+      "present": true,
+      "where": "paper"
+    },
+    {
+      "field": "card",
+      "mapped": "card",
+      "present": true,
+      "where": "card"
+    },
+    {
+      "field": "sections",
+      "mapped": "sections",
+      "present": true,
+      "where": "sections"
+    },
+    {
+      "field": "knowledge_points",
+      "mapped": "knowledge_points",
+      "present": true,
+      "where": "knowledge_points"
+    },
+    {
+      "field": "limitations",
+      "mapped": "limitations",
+      "present": true,
+      "where": "limitations"
+    },
+    {
+      "field": "uncertainty",
+      "mapped": "uncertainty",
+      "present": true,
+      "where": "uncertainty"
+    },
+    {
+      "field": "sources",
+      "mapped": "sources",
+      "present": true,
+      "where": "sources"
+    },
+    {
+      "field": "verification",
+      "mapped": "verification",
+      "present": true,
+      "where": "verification"
+    }
+  ],
+  "unverified": []
+}

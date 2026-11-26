@@ -1,0 +1,7 @@
+{
+  "case_id": "demo-attention-001",
+  "task": "阅读论文并生成结构化文献笔记，覆盖论文自身章节，关键结论给出可核验的原文锚点。",
+  "output_contract": {
+    "required": ["summary", "paper", "card", "sections", "knowledge_points", "limitations", "uncertainty", "sources"]
+  }
+}
