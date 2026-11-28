@@ -80,6 +80,7 @@ fabrication).
 ```
 SKILL.md                 skill entry point (YAML frontmatter + workflow)
 scripts/pipeline.py      deterministic pipeline: prepare / finalize / verify / selftest
+scripts/package_outputs.py  merge results + top-level SKILL.md into a submission dir
 reference/               field dictionary, anchor rules, quality checklist, troubleshooting
 templates/               notes-draft JSON schema and result skeleton
 examples/                minimal case and draft
@@ -87,6 +88,22 @@ demo/                    two real papers: case contract + generated notes and fi
 tests/                   stdlib unittest suite
 .github/workflows/       CI (py3.11 and 3.13)
 ```
+
+### Playground bundle layout
+
+When submitting to Bohrium Playground, `playground submit --outputs DIR` copies `DIR`
+verbatim into **both** `outputs/` and `results/` of the ARM bundle. The platform precheck
+requires a top-level `SKILL.md` in the submitted directory and rejects any non-text file
+as an `unsupported Skill resource`, so build the directory instead of hand-picking files:
+
+```bash
+python scripts/package_outputs.py --results results --skill SKILL.md --out pack
+playground submit --challenge-id <id> --outputs pack --skill . --trace trace.jsonl
+```
+
+The script refuses non-text files and enforces the documented limits (≤50 files,
+≤500KB each, ≤2MB total), so a failed precheck is caught locally.
+
 
 ## Requirements
 

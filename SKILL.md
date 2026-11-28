@@ -122,6 +122,7 @@ python3 "$SKILL_DIR/scripts/pipeline.py" verify --result /app/output/result.json
 
 `/app/output` 至少包含：`result.json`、`notes.md`、`verification.json`。
 - **输出目录只放 UTF-8 文本**（`.json`/`.md`/`.txt`）；不要生成 `preview.png`、PDF、zip 等二进制文件——平台预检会把非文本文件判为 `unsupported Skill resource` 并整包拒绝。需要章节覆盖预览时，仅在本地排错时加 `--preview`。
+- **输出根目录必须放一份 `SKILL.md` 副本**（本 Skill 的 `SKILL.md` 原样复制，含 YAML frontmatter）。平台预检会检查提交包的 `outputs/` 与 `results/` 顶层是否有 `SKILL.md`，缺失即报「缺少顶层 SKILL.md 文件」并整包拒绝、不进沙箱；打包装箱可运行 `scripts/package_outputs.py --results <结果目录> --skill SKILL.md --out <打包目录>`，它会顺带校验纯文本与体积上限。
 `result.json` 必须含：`case_id`、`status`、`summary`、`card`、`sections`、`knowledge_points`、
 `limitations`、`uncertainty`、`sources`、`verification`、`contract_check`、`change_log`、`artifacts`。
 
