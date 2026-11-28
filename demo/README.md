@@ -25,7 +25,7 @@ python3 <repo>/scripts/pipeline.py verify --result out/result.json   # exit 0
 ```
 
 The draft used for these results is not shipped (it is the model-written part);
-the committed `result.json` / `notes.md` / `verification.json` / `preview.png`
+the committed `result.json` / `notes.md` / `verification.json` / `preview.png` (repo demo only)
 are the exact outputs of that run, so you can compare your draft against them.
 
 ## Results

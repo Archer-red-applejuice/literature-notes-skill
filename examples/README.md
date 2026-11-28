@@ -9,4 +9,4 @@
 - `results/rag/`：RAG（单栏，21 节，31/31 锚点）
 
 每个目录含 `result.json`（交付主文件）、`notes.md`（人读版）、`verification.json`（校验明细）、
-`preview.png`（章节覆盖图）。复制一份到 `examples/` 会超过技能包 2MB 限制，故只给路径说明。
+`preview.png`（章节覆盖图，`--preview` 可选产物，不进入提交包）。复制一份到 `examples/` 会超过技能包 2MB 限制，故只给路径说明。

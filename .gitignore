@@ -17,3 +17,6 @@ venv/
 Thumbs.db
 .idea/
 .vscode/
+
+# Windows console device artifact
+CON

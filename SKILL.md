@@ -103,7 +103,7 @@ python3 "$SKILL_DIR/scripts/pipeline.py" finalize \
 - 校验每个 `quote` 是否真的出现在 `sid/pid` 段落里（NFKC、空格、断词归一）；
 - 找不到时尝试裁剪修复，记录 `repaired: true` 与 `original`；仍失败标 `verified: false`；
 - 检查 `output_contract` 覆盖率；
-- 生成 `result.json`、`notes.md`、`verification.json`、`preview.png`。
+- 生成 `result.json`、`notes.md`、`verification.json`（三者均为 UTF-8 文本）。
 
 看命令输出的 `anchors`、`contract` 两个比值。**目标：anchors ≥95%，contract 100%。**
 
@@ -120,7 +120,8 @@ python3 "$SKILL_DIR/scripts/pipeline.py" verify --result /app/output/result.json
 
 ### Step 5 — 交付
 
-`/app/output` 至少包含：`result.json`、`notes.md`、`verification.json`、`preview.png`。
+`/app/output` 至少包含：`result.json`、`notes.md`、`verification.json`。
+- **输出目录只放 UTF-8 文本**（`.json`/`.md`/`.txt`）；不要生成 `preview.png`、PDF、zip 等二进制文件——平台预检会把非文本文件判为 `unsupported Skill resource` 并整包拒绝。需要章节覆盖预览时，仅在本地排错时加 `--preview`。
 `result.json` 必须含：`case_id`、`status`、`summary`、`card`、`sections`、`knowledge_points`、
 `limitations`、`uncertainty`、`sources`、`verification`、`contract_check`、`change_log`、`artifacts`。
 

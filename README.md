@@ -15,6 +15,8 @@ machine-checkable verification report.
 
 ![Coverage preview](demo/attention/preview.png)
 
+<sub>Preview generated with `--preview`; repository demo only — the submitted skill bundle is text-only.</sub>
+
 ## Why
 
 | Design | Problem it solves | Cost |
@@ -46,7 +48,7 @@ python3 scripts/pipeline.py verify --result out/result.json
 
 Outputs: `out/result.json` (contract fields, sections, knowledge points,
 limitations, uncertainty, verification, change log), `out/notes.md`
-(human-readable), `out/verification.json`, `out/preview.png`.
+(human-readable), `out/verification.json`; add `--preview` for a local `out/preview.png`.
 
 ## Output contract
 

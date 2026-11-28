@@ -15,7 +15,7 @@
 | 9 | 知识点去重 | 无重复 term；同义合并到 aliases | 看 `knowledge_points[].term` |
 | 10 | 局限有前提 | ≥2 条，至少 1 条含具体数据集/规模/语言 | 人工读 |
 | 11 | 合同覆盖 | `contract_check` 无 `present:false` | `verify` 输出 `contract_missing` |
-| 12 | 文件完整 | `result.json`/`notes.md`/`verification.json`/`preview.png` 存在且 JSON 可解析 | `ls` + `json.load` |
+| 12 | 文件完整 | `result.json`/`notes.md`/`verification.json` 存在、JSON 可解析，且输出目录无二进制文件 | `ls` + `json.load` |
 
 ## 快速自检命令
 

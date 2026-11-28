@@ -1211,7 +1211,8 @@ def cmd_finalize(args):
     try:
         for s in out_sections:
             s["_flags"]["figs"] = any(re.search(r"(Figure|Table|图|表)\s*\d", k["text"]) for k in s["key_points"])
-        render_preview(os.path.join(args.output, "preview.png"), out_sections, stats)
+        if args.preview:
+            render_preview(os.path.join(args.output, "preview.png"), out_sections, stats)
     except Exception as e:
         result["uncertainty"].append("preview render failed: %s" % e)
     print(json.dumps({"status": result["status"],
@@ -1287,6 +1288,8 @@ def main():
     f = sub.add_parser("finalize"); f.add_argument("--work", default="/app/work")
     f.add_argument("--draft", default="/app/work/notes_draft.json"); f.add_argument("--output", default="/app/output")
     f.add_argument("--case", default="/input/case.json"); f.set_defaults(fn=cmd_finalize)
+    f.add_argument("--preview", action="store_true",
+                   help="also write preview.png (local/human use only; bundles must be text-only)")
     v = sub.add_parser("verify"); v.add_argument("--result", default="/app/output/result.json")
     v.add_argument("--work", default="/app/work"); v.set_defaults(fn=cmd_verify)
     s = sub.add_parser("selftest"); s.add_argument("--tmp"); s.set_defaults(fn=cmd_selftest)
