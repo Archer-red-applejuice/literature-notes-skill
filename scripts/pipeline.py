@@ -1317,7 +1317,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("prepare"); p.add_argument("--case", default="/input/case.json")
     p.add_argument("--pdf"); p.add_argument("--work", default="/app/work")
-    p.add_argument("--max-pages", type=int, default=200); p.add_argument("--budget-chars", type=int, default=36000)
+    p.add_argument("--max-pages", type=int, default=200); p.add_argument("--budget-chars", type=int, default=24000)
     p.set_defaults(fn=cmd_prepare)
     f = sub.add_parser("finalize"); f.add_argument("--work", default="/app/work")
     f.add_argument("--draft", default="/app/work/notes_draft.json"); f.add_argument("--output", default="/app/output")
