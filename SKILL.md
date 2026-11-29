@@ -43,7 +43,8 @@ python3 "$SKILL_DIR/scripts/pipeline.py" prepare \
 
 产出（都在 `/app/work`）：
 - `prepare.json`：抽取器、页数、章节表、语言、`contract_fields`、`task_md`、警告；
-- `digest.md`：**只读这个**。每段前的 `[S2-P3]` 是锚点 ID（`sid`/`pid`）；
+- `digest.md`：**只读这个**。每段前的 `[S2-P3]` 是锚点 ID（`sid`/`pid`）；预算已按章节类型加权
+  （摘要/方法/结果节给得多，参考文献/致谢给得少），末尾 `## Captions` 含表格数据行与图注正文；
 - `sections.json`：完整章节与段落（很大，不要整读）；
 - `meta.json`：标题、作者、页数、抽取器。
 
@@ -100,6 +101,15 @@ python3 "$SKILL_DIR/scripts/pipeline.py" prepare \
 
 **每节摘要要具体。** 好："编码器 6 层、解码器 6 层，d_model=512，8 头注意力，FFN 维度 2048（S5）。"
 坏："本节介绍了模型结构。"——判分看的是可核对的事实，不是复述标题。
+**方法/结果/实验节的 `summary` 必须含 ≥1 个数字、专名或条件**（如 BLEU/参数量/数据集名）；写完自查一遍，
+凡是"介绍了/讨论了/研究了"开头而没有具体事实的句子，回 digest 找一个数字或机制补上。
+**表格与图注是重点证据**：digest 的 `## Captions` 已把表格数据行、图注正文抓进来（含跨页上下文），
+结果节的数字优先从这里取 quote，并在 `text` 里写明 `Table N`/`Figure N`。
+
+**预算不足时的降级顺序（先骨架，后血肉）。** 先保证 `answers[]` 全部答完 + 每节一句 `summary` + `card` 七字段骨架，
+把它们落盘为一个可交付的 `notes_draft.json`；**跑一次 `finalize` 拿到可用的 `result.json`**。
+若还有预算，再按「方法/结果/结论节的 `key_points` → 引言/相关工作的 `key_points` → 知识点」的顺序逐节补细，
+每次补完重跑 `finalize`。宁可交一份骨架完整、证据已核验的笔记，不要交一份写了一半、没跑完 `finalize` 的半成品。
 
 ### Step 3 — 合并、核验、渲染（1 次命令）
 
@@ -139,12 +149,12 @@ python3 "$SKILL_DIR/scripts/pipeline.py" verify --result /app/output/result.json
 
 | 情况 | `prepare` 的表现 | 你该怎么做 |
 |---|---|---|
-| 扫描件/无文本层 | `status:"blocked"` 或页文本极少 | `status:"blocked"`，写明"无文本层，需 OCR"，不要猜内容 |
+| 扫描件/无文本层 | `status:"blocked"` 或页文本极少 | 环境有 OCR 工具时先 `pdftoppm -png -r 150` 渲染再 OCR，把 OCR 文本按页拼回后走后续流程并标注"经 OCR，可能含识别误差"；无 OCR 则 `status:"blocked"`，写明"无文本层，需 OCR"，不要猜内容 |
 | 只有 pypdf/stdlib | `extractor` 字段不同、`warnings` 提示版式可能不准 | 引文仍以 PDF 原文为准；页码不可靠时在 `uncertainty` 说明 |
 | 无书签/章节识别弱 | `heading_from:"heuristic"` 或 `"none"` | 按识别出的章节写；如明显错误，用 `pseudo_section` 说明，不要重排 |
 | 双栏串行 | 已按栏重排；仍异常时 `warnings` 提示 | 核对 digest 句子是否连续；断裂处在 `uncertainty` 标注 |
 | 非英文论文 | `language:"zh"` 等 | 笔记用任务语言，术语保留原文并给译名 |
-| 超长论文 | `--max-pages` 截断 | 在 `uncertainty` 写明只覆盖前 N 页 |
+| 超长论文（>200 页） | `--max-pages` 默认 200，只覆盖前 200 页 | 正文结论几乎都在 200 页内；确需超出的部分在 `uncertainty` 写明"仅覆盖前 N 页"，并优先补 `answers[]` 里问到的部分 |
 
 ## 输出质量自检（提交前）
 

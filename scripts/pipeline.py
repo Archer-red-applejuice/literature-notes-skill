@@ -602,10 +602,13 @@ def clip_text(text, limit):
 
 
 def build_digest(sections, pages, budget_chars=24000):
-    n = max(1, len(sections))
-    per = max(600, int(budget_chars / n))
+    # 加权分配预算：按章节类型（方法/结果/摘要加权，次要节降权），而非简单均摊。
+    # 保证好钢用在刀刃上——结果/方法节保留更多可核对的数字与机制。
+    weights = [_sec_weight(s["title"]) for s in sections]
+    total_w = sum(weights) or 1.0
     out = []
-    for s in sections:
+    for si, s in enumerate(sections):
+        per = max(600, int(budget_chars * weights[si] / total_w))
         chunk = ["## %s (p.%d-%d)" % (s["title"], s["page_start"], s["page_end"])]
         used = 0
         if s["paras"]:
@@ -632,12 +635,43 @@ def build_digest(sections, pages, budget_chars=24000):
 def find_captions(pages):
     caps = []
     for p in pages:
-        for line in p["text"].split("\n"):
+        lines = p["text"].split("\n")
+        for i, line in enumerate(lines):
             m = CAP_RE.match(line.strip())
             if m:
-                caps.append({"page": p["no"], "label": "%s %s" % ("Figure" if m.group(0).lower().startswith(("fig", "图")) else "Table", m.group(1)),
-                             "text": clean(line)[:200]})
+                label = "%s %s" % ("Figure" if m.group(0).lower().startswith(("fig", "图")) else "Table", m.group(1))
+                ctx = [clean(line)]
+                # 跨页/多行表格与图注：把紧随其后的若干行（多为表头、数据行、图注正文）并入，
+                # 直到遇到空行、新图/表号或明显的新段落为止；这是结果正确性的关键上下文。
+                for nxt in lines[i + 1: i + 9]:
+                    s = nxt.strip()
+                    if not s or CAP_RE.match(s):
+                        break
+                    ctx.append(clean(s))
+                text = " ".join(c for c in ctx if c)[:600]
+                caps.append({"page": p["no"], "label": label, "text": text})
     return caps
+
+
+# 章节类型权重：方法/结果/实验/讨论/摘要信息密度最高，给更高 digest 预算；
+# 参考文献/致谢/附录等次要节压低权重，避免挤占核心节的预算（结果正确性/完整性是大头）。
+SECTION_WEIGHT = [
+    (re.compile(r"abstract|摘要", re.I), 1.6),
+    (re.compile(r"result|experiment|evaluation|结果|实验|评估", re.I), 1.5),
+    (re.compile(r"method|approach|model|architecture|方法|模型|架构", re.I), 1.4),
+    (re.compile(r"discussion|analysis|讨论|分析", re.I), 1.2),
+    (re.compile(r"introduction|引言|前言|background|背景", re.I), 1.0),
+    (re.compile(r"related|相关工作", re.I), 0.8),
+    (re.compile(r"conclusion|结论|总结", re.I), 1.0),
+    (re.compile(r"reference|参考文献|acknowledg|致谢|appendix|附录", re.I), 0.15),
+]
+
+
+def _sec_weight(title):
+    for rx, w in SECTION_WEIGHT:
+        if rx.search(title or ""):
+            return w
+    return 1.0
 
 
 # ---------------------------------------------------------------- anchors
@@ -1283,7 +1317,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("prepare"); p.add_argument("--case", default="/input/case.json")
     p.add_argument("--pdf"); p.add_argument("--work", default="/app/work")
-    p.add_argument("--max-pages", type=int, default=80); p.add_argument("--budget-chars", type=int, default=24000)
+    p.add_argument("--max-pages", type=int, default=200); p.add_argument("--budget-chars", type=int, default=36000)
     p.set_defaults(fn=cmd_prepare)
     f = sub.add_parser("finalize"); f.add_argument("--work", default="/app/work")
     f.add_argument("--draft", default="/app/work/notes_draft.json"); f.add_argument("--output", default="/app/output")
