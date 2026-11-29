@@ -25,6 +25,8 @@ description: 把学术论文 PDF 变成可核验的结构化文献笔记。按�
 8. **状态诚实。** 抽取失败、章节缺失、引文无法核验，都要在 `status`/`uncertainty`/`verification` 里体现。
 9. **不要重复跑抽取。** 一次 `prepare` 足够；改笔记只重跑 `finalize`。
 10. **预算意识。** 目标 ≤10 次模型请求：读 case/task 1 次、读 digest 1 次、写 draft 1 次、finalize 1 次、复核 1 次。
+11. **答题优先。** `task.md`（或 case 里的问题清单）问到的每个问题，都必须在 `answers[]` 里有独立条目（`question` 原样照抄、`answer` 直接回答、`evidence[]` 挂原文）；问题没答完，笔记写得再好也算任务未完成。
+12. **不要交预写答案。** 提交物是本 Skill 本身；示例论文的笔记只用于说明格式，不能冒充当前案例的产物。每个案例都必须现跑 `prepare → draft → finalize`。
 
 ## 工作流
 
@@ -92,6 +94,13 @@ python3 "$SKILL_DIR/scripts/pipeline.py" prepare \
 写 `sections[]` 时逐节处理：每节至少 1 条 `key_points`；确实无内容的节（如只有一句过渡）可只写 `summary`，
 `finalize` 会把它标成 `partial`，不要为了凑数编造。
 
+**先答题。** 打开 `prepare.json` 的 `task_md`：里面每个问题都要在 `answers[]` 出现一次，
+`question` 用原文措辞，`answer` 先给结论再给依据（数字/条件/页码），`evidence[]` 指向支撑段落。
+没问题清单时才留空数组。
+
+**每节摘要要具体。** 好："编码器 6 层、解码器 6 层，d_model=512，8 头注意力，FFN 维度 2048（S5）。"
+坏："本节介绍了模型结构。"——判分看的是可核对的事实，不是复述标题。
+
 ### Step 3 — 合并、核验、渲染（1 次命令）
 
 ```bash
@@ -146,6 +155,8 @@ python3 "$SKILL_DIR/scripts/pipeline.py" verify --result /app/output/result.json
 - [ ] 知识点去重（同一概念不同缩写合并，`aliases` 记录）；
 - [ ] `limitations` 至少 2 条，其中至少 1 条是"作者未讨论但设计上可推断"的（标 `推断`）；
 - [ ] `uncertainty` 列出所有未核验/抽取异常；
+- [ ] `task.md` 的每个问题都在 `answers[]` 里，且答案能在 `evidence[]` 找到原文；
+- [ ] 每节 `summary` 至少含 1 个可核对的具体信息（数字/名称/条件），不是"介绍了…"式空话；
 - [ ] `verification.anchor_rate ≥ 0.95`，`contract_check` 无 `present:false`；
 - [ ] `result.json` 可被 `json.load` 解析，`case_id` 与输入一致。
 
@@ -157,5 +168,5 @@ python3 "$SKILL_DIR/scripts/pipeline.py" verify --result /app/output/result.json
 - `reference/troubleshooting.md`：按症状排查（空文本/串栏/章节错/合同不匹配）
 - `templates/notes_draft.schema.json`：草稿 JSON Schema
 - `templates/result.template.json`：`result.json` 完整骨架
-- `examples/`：最小 case 与草稿示例，照此格式写（完整产物见包外 `results/`）
+- `examples/`：最小 case 与草稿示例，照此格式写（完整的两篇真实论文产物见仓库 `demo/`，仅作格式参考）
 - `README.md` / `SELF_EVAL.md`：设计说明与本地实测记录
